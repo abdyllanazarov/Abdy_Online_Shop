@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="grad-dairy-eggs" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EB730E" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#9E4A04" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="glow-dairy-eggs" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="15" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <rect width="600" height="400" rx="32" fill="url(#grad-dairy-eggs)"/>
+  <circle cx="500" cy="80" r="140" fill="#EB730E" opacity="0.18"/>
+  <circle cx="80" cy="340" r="160" fill="#018C52" opacity="0.25"/>
+  <rect x="24" y="24" width="552" height="352" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+  <g transform="translate(300, 160)" text-anchor="middle">
+    <circle cx="0" cy="0" r="64" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+    <text x="0" y="22" font-size="68" text-anchor="middle">🧀</text>
+  </g>
+  <text x="300" y="280" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.5">Dairy &amp; Eggs</text>
+  <rect x="220" y="306" width="160" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.2"/>
+  <text x="300" y="325" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">Pure &amp; Natural</text>
+</svg>

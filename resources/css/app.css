@@ -1,0 +1,177 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-brand-primary: #018C52;
+    --color-brand-accent: #EB730E;
+}
+
+@layer utilities {
+    /* Glass Panel - Strict #018C52 & #EB730E with crisp contrast */
+    .glass-panel {
+        background: #ffffff;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(1, 140, 82, 0.2);
+        box-shadow: 0 10px 30px 0 rgba(1, 140, 82, 0.08);
+        color: #0f172a;
+    }
+    :is(.dark .glass-panel) {
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.6);
+        color: #f8fafc;
+    }
+
+    /* Glass Card */
+    .glass-card {
+        background: #ffffff;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(1, 140, 82, 0.18);
+        box-shadow: 0 4px 18px 0 rgba(1, 140, 82, 0.06);
+        color: #0f172a;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+        background: #ffffff;
+        border-color: #018C52;
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px 0 rgba(1, 140, 82, 0.16);
+    }
+    :is(.dark .glass-card) {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.4);
+        color: #f8fafc;
+    }
+    :is(.dark .glass-card:hover) {
+        background: rgba(255, 255, 255, 0.11);
+        border-color: #018C52;
+        box-shadow: 0 16px 36px 0 rgba(1, 140, 82, 0.3);
+    }
+
+    /* Glass Input */
+    .glass-input {
+        background: #ffffff;
+        border: 1.5px solid rgba(1, 140, 82, 0.28);
+        color: #0f172a;
+        transition: all 0.2s ease;
+    }
+    .glass-input:focus {
+        background: #ffffff;
+        border-color: #018C52;
+        box-shadow: 0 0 0 3px rgba(1, 140, 82, 0.2);
+        outline: none;
+    }
+    :is(.dark .glass-input) {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1.5px solid rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+    }
+    :is(.dark .glass-input:focus) {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: #018C52;
+        box-shadow: 0 0 0 3px rgba(1, 140, 82, 0.35);
+    }
+
+    /* Glass Button */
+    .glass-btn {
+        background: #ffffff;
+        border: 1px solid rgba(1, 140, 82, 0.22);
+        color: #0f172a;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-btn:hover {
+        background: #ffffff;
+        border-color: #018C52;
+        color: #018C52;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(1, 140, 82, 0.15);
+    }
+    .glass-btn:active {
+        transform: scale(0.98);
+    }
+    :is(.dark .glass-btn) {
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #f8fafc;
+    }
+    :is(.dark .glass-btn:hover) {
+        background: rgba(255, 255, 255, 0.18);
+        border-color: #018C52;
+        color: #ffffff;
+        box-shadow: 0 4px 16px rgba(1, 140, 82, 0.25);
+    }
+
+    /* Glass Button Primary - #018C52 */
+    .glass-btn-primary {
+        background: linear-gradient(135deg, #018C52 0%, #016e40 100%);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #ffffff !important;
+        box-shadow: 0 6px 20px rgba(1, 140, 82, 0.35);
+        transition: all 0.25s ease;
+    }
+    .glass-btn-primary:hover {
+        background: linear-gradient(135deg, #02a35f 0%, #018C52 100%);
+        border-color: rgba(255, 255, 255, 0.6);
+        box-shadow: 0 10px 28px rgba(1, 140, 82, 0.5);
+        transform: translateY(-2px);
+    }
+
+    /* Glass Button Accent - #EB730E */
+    .glass-btn-accent {
+        background: linear-gradient(135deg, #EB730E 0%, #bd5a05 100%);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #ffffff !important;
+        box-shadow: 0 6px 20px rgba(235, 115, 14, 0.35);
+        transition: all 0.25s ease;
+    }
+    .glass-btn-accent:hover {
+        background: linear-gradient(135deg, #f78423 0%, #EB730E 100%);
+        border-color: rgba(255, 255, 255, 0.6);
+        box-shadow: 0 10px 28px rgba(235, 115, 14, 0.5);
+        transform: translateY(-2px);
+    }
+
+    /* Glass Modal */
+    .glass-modal {
+        background: #ffffff;
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        border: 1.5px solid rgba(1, 140, 82, 0.22);
+        color: #0f172a;
+        box-shadow: 0 20px 50px -10px rgba(1, 140, 82, 0.15);
+    }
+    :is(.dark .glass-modal) {
+        background: rgba(11, 15, 23, 0.95);
+        border: 1.5px solid rgba(255, 255, 255, 0.15);
+        color: #f8fafc;
+        box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.05);
+}
+:is(.dark ::-webkit-scrollbar-track) {
+    background: rgba(15, 23, 42, 0.6);
+}
+::-webkit-scrollbar-thumb {
+    background: #018C52;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #EB730E;
+}
