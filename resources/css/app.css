@@ -112,14 +112,14 @@
 
     /* Glass Button Primary - #018C52 */
     .glass-btn-primary {
-        background: linear-gradient(135deg, #018C52 0%, #016e40 100%);
+        background-color: #018C52;
         border: 1px solid rgba(255, 255, 255, 0.3);
         color: #ffffff !important;
         box-shadow: 0 6px 20px rgba(1, 140, 82, 0.35);
         transition: all 0.25s ease;
     }
     .glass-btn-primary:hover {
-        background: linear-gradient(135deg, #02a35f 0%, #018C52 100%);
+        background-color: #017343;
         border-color: rgba(255, 255, 255, 0.6);
         box-shadow: 0 10px 28px rgba(1, 140, 82, 0.5);
         transform: translateY(-2px);
@@ -127,14 +127,14 @@
 
     /* Glass Button Accent - #EB730E */
     .glass-btn-accent {
-        background: linear-gradient(135deg, #EB730E 0%, #bd5a05 100%);
+        background-color: #EB730E;
         border: 1px solid rgba(255, 255, 255, 0.3);
         color: #ffffff !important;
         box-shadow: 0 6px 20px rgba(235, 115, 14, 0.35);
         transition: all 0.25s ease;
     }
     .glass-btn-accent:hover {
-        background: linear-gradient(135deg, #f78423 0%, #EB730E 100%);
+        background-color: #d1640a;
         border-color: rgba(255, 255, 255, 0.6);
         box-shadow: 0 10px 28px rgba(235, 115, 14, 0.5);
         transform: translateY(-2px);

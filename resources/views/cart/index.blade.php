@@ -172,7 +172,7 @@
         <!-- Modal Header -->
         <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-white/10 mb-6">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#018C52] to-[#EB730E] flex items-center justify-center text-xl text-white">
+                <div class="w-10 h-10 rounded-xl bg-[#018C52] flex items-center justify-center text-xl text-white">
                     🛍️
                 </div>
                 <div>

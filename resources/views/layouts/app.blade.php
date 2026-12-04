@@ -53,12 +53,12 @@
                 
                 <!-- Logo -->
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-[#018C52] to-[#EB730E] flex items-center justify-center text-xl sm:text-2xl shadow-lg shadow-[#018C52]/30 group-hover:scale-105 transition-transform duration-300 border border-white/40">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#018C52] flex items-center justify-center text-xl sm:text-2xl shadow-lg shadow-[#018C52]/30 group-hover:scale-105 transition-transform duration-300 border border-white/40 text-white">
                         🛒
                     </div>
                     <div>
-                        <span class="text-lg sm:text-xl font-black tracking-tight bg-gradient-to-r from-[#0F172A] via-[#018C52] to-[#EB730E] dark:from-white dark:via-[#F8FAFC] dark:to-[#018C52] bg-clip-text text-transparent">
-                            Abdy Market
+                        <span class="text-lg sm:text-xl font-black tracking-tight text-[#0F172A] dark:text-white">
+                            Abdy <span class="text-[#EB730E]">Market</span>
                         </span>
                         <span class="block text-[10px] sm:text-xs font-bold text-[#018C52] tracking-wider uppercase">
                             {{ __('Online Grocery Store') }}
@@ -157,7 +157,7 @@
                     @auth
                         <div class="relative group hidden sm:block">
                             <button type="button" class="flex items-center gap-2 px-3 py-2 rounded-2xl glass-btn border border-[#018C52]/20 dark:border-white/20 text-xs font-bold text-slate-700 dark:text-slate-200">
-                                <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-[#018C52] to-[#EB730E] text-white font-bold flex items-center justify-center text-[10px]">
+                                <div class="w-6 h-6 rounded-full bg-[#018C52] text-white font-bold flex items-center justify-center text-[10px]">
                                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                                 </div>
                                 <span class="max-w-[90px] truncate">{{ Auth::user()->name }}</span>
@@ -341,7 +341,7 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#018C52] to-[#EB730E] flex items-center justify-center text-xl text-white">
+                        <div class="w-9 h-9 rounded-xl bg-[#018C52] flex items-center justify-center text-xl text-white">
                             🛒
                         </div>
                         <span class="text-lg font-black text-slate-900 dark:text-white tracking-tight">Abdy Market</span>

@@ -7,7 +7,7 @@
         
         <!-- Header -->
         <div class="text-center space-y-2">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#018C52] to-[#EB730E] flex items-center justify-center text-2xl mx-auto shadow-lg shadow-[#018C52]/25 border border-white/20 text-white">
+            <div class="w-14 h-14 rounded-2xl bg-[#018C52] flex items-center justify-center text-2xl mx-auto shadow-lg shadow-[#018C52]/25 border border-white/20 text-white">
                 🔒
             </div>
             <h1 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">

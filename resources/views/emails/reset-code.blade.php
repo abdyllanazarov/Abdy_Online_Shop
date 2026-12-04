@@ -8,7 +8,7 @@
     <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 560px; background: rgba(30, 41, 59, 0.95); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 24px; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
         <tr>
             <td align="center" style="padding-bottom: 24px;">
-                <div style="display: inline-block; padding: 12px 24px; background: linear-gradient(135deg, #10b981, #06b6d4); border-radius: 16px; font-weight: 800; font-size: 22px; color: #ffffff; letter-spacing: -0.5px;">
+                <div style="display: inline-block; padding: 12px 24px; background-color: #018C52; border-radius: 16px; font-weight: 800; font-size: 22px; color: #ffffff; letter-spacing: -0.5px;">
                     🛒 Abdy Market
                 </div>
             </td>
@@ -25,7 +25,7 @@
         </tr>
         <tr>
             <td align="center" style="padding: 20px 0 28px 0;">
-                <div style="display: inline-block; letter-spacing: 10px; font-size: 34px; font-weight: 800; color: #10b981; background: rgba(16, 185, 129, 0.1); border: 2px dashed #10b981; padding: 16px 28px; border-radius: 16px;">
+                <div style="display: inline-block; letter-spacing: 10px; font-size: 34px; font-weight: 800; color: #018C52; background: rgba(1, 140, 82, 0.12); border: 2px dashed #018C52; padding: 16px 28px; border-radius: 16px;">
                     {{ $code }}
                 </div>
             </td>
