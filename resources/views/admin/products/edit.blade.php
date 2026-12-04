@@ -106,8 +106,8 @@
                     {{ __('Image URL') }}
                 </label>
                 @if($product->image)
-                    <div class="mb-2 w-20 h-20 rounded-xl overflow-hidden border border-[#018C52]/20 dark:border-white/10 bg-slate-100 dark:bg-slate-900/60">
-                        <img src="{{ $product->image }}" alt="{{ $product->name }}" class="w-full h-full object-cover" onerror="this.src='/images/products/default.svg'">
+                    <div class="mb-2 w-20 h-20 rounded-xl overflow-hidden border border-[#018C52]/20 dark:border-white/10 bg-white dark:bg-[#0F172A] p-1 flex items-center justify-center">
+                        <img src="{{ str_starts_with($product->image, 'http') ? $product->image : asset(ltrim($product->image, '/')) }}" alt="{{ $product->name }}" class="w-full h-full object-contain" onerror="this.src='{{ asset('images/products/default.png') }}'">
                     </div>
                 @endif
                 <input 

@@ -113,8 +113,8 @@
                     type="text" 
                     id="image" 
                     name="image" 
-                    value="{{ old('image', '/images/products/default.svg') }}" 
-                    placeholder="/images/products/default.svg" 
+                    value="{{ old('image', '/images/products/default.png') }}" 
+                    placeholder="/images/products/default.png" 
                     class="w-full glass-input rounded-2xl px-4 py-3 text-sm placeholder-slate-400 font-medium"
                 >
             </div>

@@ -23,7 +23,7 @@ class ProductFactory extends Factory
             'slug' => Str::slug($name) . '-' . fake()->unique()->numberBetween(100, 999),
             'description' => fake()->paragraph(),
             'price' => fake()->randomFloat(2, 5, 250),
-            'image' => '/images/products/default.svg',
+            'image' => '/images/products/default.png',
             'stock' => fake()->numberBetween(10, 100),
             'unit' => fake()->randomElement(['kg', 'pcs', 'pack', 'liter']),
             'is_featured' => fake()->boolean(20),

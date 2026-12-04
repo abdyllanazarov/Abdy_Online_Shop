@@ -34,8 +34,8 @@
                         
                         <!-- Thumbnail & Title -->
                         <div class="flex items-center gap-4 w-full sm:w-auto">
-                            <div class="w-20 h-20 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-900/60 shrink-0 border border-[#018C52]/20 dark:border-white/10">
-                                <img src="{{ $item['image'] }}" alt="{{ $item['name'] }}" class="w-full h-full object-cover" onerror="this.src='/images/products/default.svg'">
+                            <div class="w-20 h-20 rounded-2xl overflow-hidden bg-white dark:bg-[#0F172A] shrink-0 border border-[#018C52]/20 dark:border-white/10 p-1.5 flex items-center justify-center">
+                                <img src="{{ str_starts_with($item['image'] ?? '', 'http') ? $item['image'] : asset(ltrim($item['image'] ?? 'images/products/default.png', '/')) }}" alt="{{ $item['name'] }}" class="w-full h-full object-contain" onerror="this.src='{{ asset('images/products/default.png') }}'">
                             </div>
                             <div>
                                 <span class="text-[11px] font-black text-[#018C52] uppercase tracking-wider">

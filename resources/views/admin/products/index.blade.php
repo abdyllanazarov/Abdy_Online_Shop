@@ -79,8 +79,8 @@
                         <tr class="hover:bg-slate-50/60 dark:hover:bg-white/5 transition-colors">
                             <td class="p-4">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-900/60 shrink-0 border border-[#018C52]/20 dark:border-white/10">
-                                        <img src="{{ $prod->image }}" alt="{{ $prod->name }}" class="w-full h-full object-cover" onerror="this.src='/images/products/default.svg'">
+                                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-white dark:bg-[#0F172A] shrink-0 border border-[#018C52]/20 dark:border-white/10 p-1 flex items-center justify-center">
+                                        <img src="{{ str_starts_with($prod->image ?? '', 'http') ? $prod->image : asset(ltrim($prod->image ?? 'images/products/default.png', '/')) }}" alt="{{ $prod->name }}" class="w-full h-full object-contain" onerror="this.src='{{ asset('images/products/default.png') }}'">
                                     </div>
                                     <div>
                                         <div class="font-extrabold text-slate-900 dark:text-white text-sm">{{ $prod->name }}</div>

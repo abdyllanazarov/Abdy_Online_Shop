@@ -61,7 +61,7 @@ class ProductController extends Controller
 
         // Default grocery image if empty
         if (empty($validated['image'])) {
-            $validated['image'] = '/images/products/default.svg';
+            $validated['image'] = '/images/products/default.png';
         }
 
         Product::create($validated);

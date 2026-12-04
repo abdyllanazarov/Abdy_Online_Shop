@@ -112,8 +112,8 @@
             @foreach ($order->items as $item)
                 <div class="py-3.5 flex items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-900/60 shrink-0 border border-[#018C52]/20 dark:border-white/10">
-                            <img src="{{ $item->product->image ?? '/images/products/default.svg' }}" alt="{{ $item->product->name ?? '' }}" class="w-full h-full object-cover" onerror="this.src='/images/products/default.svg'">
+                        <div class="w-12 h-12 rounded-xl overflow-hidden bg-white dark:bg-[#0F172A] shrink-0 border border-[#018C52]/20 dark:border-white/10 p-1 flex items-center justify-center">
+                            <img src="{{ str_starts_with($item->product->image ?? '', 'http') ? $item->product->image : asset(ltrim($item->product->image ?? 'images/products/default.png', '/')) }}" alt="{{ $item->product->name ?? '' }}" class="w-full h-full object-contain" onerror="this.src='{{ asset('images/products/default.png') }}'">
                         </div>
                         <div>
                             <div class="text-sm font-bold text-slate-900 dark:text-white">{{ $item->product->name ?? 'Product' }}</div>

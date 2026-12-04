@@ -81,10 +81,10 @@
         </div>
 
         <!-- Category Horizontal Scroll / Pills -->
-        <div class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto touch-pan-x snap-x pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
             <a 
                 href="{{ route('home', request()->except('category', 'page')) }}" 
-                class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all duration-200 border {{ !request('category') ? 'bg-[#018C52] text-white border-[#018C52] shadow-lg shadow-[#018C52]/30' : 'glass-btn border-[#018C52]/20 dark:border-white/15 text-slate-700 dark:text-slate-300 hover:text-[#018C52] dark:hover:text-white' }}"
+                class="shrink-0 snap-start px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl text-xs font-black whitespace-nowrap transition-all duration-200 border {{ !request('category') ? 'bg-[#018C52] text-white border-[#018C52] shadow-lg shadow-[#018C52]/30' : 'glass-btn border-[#018C52]/20 dark:border-white/15 text-slate-700 dark:text-slate-300 hover:text-[#018C52] dark:hover:text-white' }}"
             >
                 🌟 {{ __('All Categories') }}
             </a>
@@ -92,7 +92,7 @@
             @foreach ($categories as $category)
                 <a 
                     href="{{ route('home', array_merge(request()->except('page'), ['category' => $category->slug])) }}" 
-                    class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 sm:gap-2 transition-all duration-200 border {{ request('category') === $category->slug ? 'bg-[#018C52] text-white border-[#018C52] shadow-lg shadow-[#018C52]/30' : 'glass-btn border-[#018C52]/20 dark:border-white/15 text-slate-700 dark:text-slate-300 hover:text-[#018C52] dark:hover:text-white' }}"
+                    class="shrink-0 snap-start px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 sm:gap-2 transition-all duration-200 border {{ request('category') === $category->slug ? 'bg-[#018C52] text-white border-[#018C52] shadow-lg shadow-[#018C52]/30' : 'glass-btn border-[#018C52]/20 dark:border-white/15 text-slate-700 dark:text-slate-300 hover:text-[#018C52] dark:hover:text-white' }}"
                 >
                     <span>{{ $category->icon ?? '🛒' }}</span>
                     <span>{{ $category->name }}</span>
@@ -113,26 +113,22 @@
                         
                         <!-- Product Image -->
                         <div class="relative">
-                            <div class="w-full h-36 sm:h-52 rounded-xl sm:rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-900/60 relative border border-[#018C52]/15 dark:border-white/10">
+                            <div class="w-full h-36 sm:h-52 rounded-xl sm:rounded-2xl overflow-hidden bg-white dark:bg-[#0F172A] relative border border-[#018C52]/15 dark:border-white/10 p-2 sm:p-3 flex items-center justify-center">
                                 <img 
-                                    src="{{ asset($product->image) }}" 
+                                    src="{{ str_starts_with($product->image ?? '', 'http') ? $product->image : asset(ltrim($product->image ?? 'images/products/default.png', '/')) }}" 
                                     alt="{{ $product->name }}" 
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                                     loading="lazy"
-                                    onerror="this.src='{{ asset('images/products/default.svg') }}'"
+                                    onerror="this.src='{{ asset('images/products/default.png') }}'"
                                 >
-                            </div>
-
-                            <!-- Category Badge -->
-                            <div class="absolute top-2 left-2 sm:top-3 sm:left-3">
-                                <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-bold bg-[#018C52]/90 text-white shadow-md backdrop-blur-md">
-                                    {{ $product->category->name }}
-                                </span>
                             </div>
 
                             @if($product->is_featured)
                                 <div class="absolute top-2 right-2 sm:top-3 sm:right-3">
-                                    <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[8px] sm:text-[10px] font-black bg-[#EB730E] text-white shadow-md backdrop-blur-sm">
+                                    <span class="sm:hidden w-6 h-6 rounded-full text-[10px] font-black bg-[#EB730E] text-white shadow-md flex items-center justify-center" title="{{ __('Featured Products') }}">
+                                        ★
+                                    </span>
+                                    <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-[10px] font-black bg-[#EB730E] text-white shadow-md">
                                         ★ {{ __('Featured Products') }}
                                     </span>
                                 </div>
@@ -140,12 +136,15 @@
                         </div>
 
                         <!-- Product Content -->
-                        <div class="pt-3 sm:pt-4 pb-2 flex-1 flex flex-col justify-between space-y-1.5 sm:space-y-2">
+                        <div class="pt-2.5 sm:pt-4 pb-2 flex-1 flex flex-col justify-between space-y-1.5 sm:space-y-2">
                             <div>
-                                <h3 class="font-black text-slate-900 dark:text-white text-xs sm:text-base group-hover:text-[#018C52] transition-colors line-clamp-1">
+                                <span class="inline-block px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-[#018C52]/10 text-[#018C52] mb-1 max-w-full truncate">
+                                    {{ $product->category->name }}
+                                </span>
+                                <h3 class="font-black text-slate-900 dark:text-white text-xs sm:text-base group-hover:text-[#018C52] transition-colors line-clamp-2 leading-snug">
                                     {{ $product->name }}
                                 </h3>
-                                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5 sm:mt-1 leading-relaxed font-medium">
+                                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1 leading-relaxed font-medium">
                                     {{ $product->description }}
                                 </p>
                             </div>
@@ -165,8 +164,8 @@
                                 </div>
 
                                 <span class="text-[10px] sm:text-[11px] font-bold text-[#018C52] flex items-center gap-1">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#018C52] animate-pulse"></span>
-                                    <span class="hidden sm:inline">{{ __('In Stock') }}</span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#018C52] animate-pulse shrink-0"></span>
+                                    <span>{{ __('In Stock') }}</span>
                                 </span>
                             </div>
                         </div>

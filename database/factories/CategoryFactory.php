@@ -20,7 +20,7 @@ class CategoryFactory extends Factory
             'name' => ucfirst($name),
             'slug' => Str::slug($name),
             'icon' => 'shopping-bag',
-            'image' => '/images/categories/fruits-berries.svg',
+            'image' => '/images/categories/fruits-berries.png',
             'description' => fake()->sentence(),
         ];
     }
